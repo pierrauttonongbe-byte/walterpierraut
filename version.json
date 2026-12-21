@@ -1,10 +1,11 @@
 {
-  "version": "1.15.0",
+  "version": "1.16.0",
   "apk": "https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk",
-  "taille": 107103456,
+  "taille": 107627740,
   "nouveautes": [
-    "Mise à jour de l'app en un seul appui",
-    "Installation de Pierraut plus rapide et sans blocage",
-    "Mode sombre, écoute des leçons, mot du jour, sauvegarde"
+    "Téléchargement de Pierraut en arrière-plan, avec une notification à la fin",
+    "Téléchargement plus rapide, en deux temps",
+    "Pierraut répond et parle plus vite pendant l'appel",
+    "Correction : on entend bien la voix de Pierraut"
   ]
 }
