@@ -1,11 +1,11 @@
 {
-  "version": "1.16.1",
+  "version": "1.16.2",
   "apk": "https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk",
-  "taille": 104184876,
+  "taille": 104184880,
   "nouveautes": [
-    "Correction : la voix de Pierraut revient partout",
-    "Téléchargements : après une coupure d'Internet, ils reprennent là où ils s'étaient arrêtés",
-    "Voix plus claire et plus naturelle",
+    "Correction : plus de message d'erreur bizarre dans la discussion",
+    "La voix de Pierraut revient partout",
+    "Téléchargements : reprise là où ça s'est arrêté après une coupure",
     "Jeux : chaque partie est différente"
   ]
 }
