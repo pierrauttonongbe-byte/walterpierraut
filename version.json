@@ -1,0 +1,10 @@
+{
+  "version": "1.15.0",
+  "apk": "https://github.com/pierrauttonongbe-byte/walterpierraut/releases/download/test/WalterPierraut.apk",
+  "taille": 107103456,
+  "nouveautes": [
+    "Mise à jour de l'app en un seul appui",
+    "Installation de Pierraut plus rapide et sans blocage",
+    "Mode sombre, écoute des leçons, mot du jour, sauvegarde"
+  ]
+}
