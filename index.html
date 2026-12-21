@@ -3,106 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WalterPierraut · Parle anglais, simplement</title>
-<meta name="description" content="WalterPierraut : apprends l'anglais en parlant avec Pierraut, ton professeur virtuel, même sans Internet.">
+<title>WalterPierraut · Parle anglais avec Pierraut</title>
+<meta name="description" content="WalterPierraut : apprends l'anglais en parlant avec Pierraut, ton professeur virtuel, même sans Internet. Gratuit, pour Android.">
+<meta property="og:title" content="WalterPierraut · Parle anglais avec Pierraut">
+<meta property="og:description" content="Ton prof d'anglais qui marche sans Internet. Gratuit, pour Android.">
+<meta property="og:image" content="https://pierrauttonongbe-byte.github.io/walterpierraut/logo.png">
+<meta name="theme-color" content="#2BB673">
 <link rel="icon" href="logo.png">
 <style>
-  :root { --vert:#2BB673; --vertf:#1E8C57; --jaune:#FFC93C; --encre:#2D3142; --creme:#FFFBF2; }
+  :root { --vert:#2BB673; --vertf:#1E8C57; --jaune:#FFC93C; --encre:#2D3142; --gris:#6b6f80; --ligne:#ECE7DA; --fond:#FFFBF2; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--creme); color:var(--encre); }
-  main { max-width:560px; margin:0 auto; padding:32px 20px 48px; text-align:center; }
-  .logo { width:120px; height:120px; border-radius:28px; box-shadow:0 8px 24px rgba(30,140,87,.25); }
-  h1 { font-size:2rem; margin:18px 0 4px; font-weight:900; }
-  .slogan { color:#6b6f80; margin:0 0 24px; font-size:1.05rem; }
-  .bouton { display:inline-block; background:var(--vert); color:#fff; text-decoration:none; font-weight:800;
-            font-size:1.2rem; padding:18px 30px; border-radius:20px; border-bottom:6px solid var(--vertf); }
-  .bouton:active { transform:translateY(3px); border-bottom-width:3px; }
-  .petit { font-size:.9rem; color:#6b6f80; margin-top:10px; }
-  .cartes { display:grid; gap:12px; margin:32px 0; text-align:left; }
-  .carte { background:#fff; border:2px solid #EDE6D6; border-radius:20px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; }
-  .carte b { display:block; }
-  .emoji { font-size:1.6rem; line-height:1; }
-  h2 { font-size:1.3rem; margin:32px 0 12px; }
-  ol { text-align:left; background:#fff; border:2px solid #EDE6D6; border-radius:20px; padding:16px 16px 16px 36px; line-height:1.6; }
-  .bandeau { display:none; background:#FFF3CD; border:2px solid var(--jaune); border-radius:16px; padding:14px; margin:0 0 20px; text-align:left; }
-  .bandeau a { color:var(--vertf); font-weight:800; }
-  .bouton2 { display:inline-block; background:#fff; color:var(--vertf); text-decoration:none; font-weight:800; font-size:1rem;
-             padding:12px 20px; border-radius:16px; border:2px solid var(--vert); margin-top:14px; cursor:pointer; font-family:inherit; }
-  .lien { font-weight:800; word-break:break-all; background:#fff; border:2px dashed var(--vert); border-radius:12px; padding:10px; display:block; margin:8px 0; }
-  .aide { text-align:left; background:#fff; border:2px solid #EDE6D6; border-radius:20px; padding:14px 16px; margin-top:12px; }
-  .aide summary { font-weight:800; cursor:pointer; }
-  footer { margin-top:32px; font-size:.85rem; color:#8a8d9a; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--fond); color:var(--encre); }
+  main { max-width:560px; margin:0 auto; padding:24px 18px 48px; }
+  .fiche { display:flex; gap:16px; align-items:center; }
+  .logo { width:96px; height:96px; border-radius:24px; box-shadow:0 6px 18px rgba(30,140,87,.25); flex:none; }
+  h1 { font-size:1.6rem; margin:0; font-weight:900; }
+  .auteur { color:var(--vertf); font-weight:700; margin:2px 0; }
+  .cat { color:var(--gris); font-size:.9rem; }
+  .stats { display:flex; justify-content:space-around; text-align:center; margin:22px 0 18px; padding:12px 0; border-top:1px solid var(--ligne); border-bottom:1px solid var(--ligne); }
+  .stats div { flex:1; } .stats div + div { border-left:1px solid var(--ligne); }
+  .stats b { display:block; font-size:1.05rem; } .stats span { color:var(--gris); font-size:.8rem; }
+  .installer { display:block; width:100%; text-align:center; background:var(--vert); color:#fff; text-decoration:none; font-weight:800;
+               font-size:1.15rem; padding:16px; border-radius:16px; border:0; border-bottom:5px solid var(--vertf); cursor:pointer; font-family:inherit; }
+  .installer:active { transform:translateY(2px); border-bottom-width:3px; }
+  .sous { text-align:center; color:var(--gris); font-size:.85rem; margin:8px 0 0; }
+  .alerte { background:#FFF3CD; border:2px solid var(--jaune); border-radius:16px; padding:14px; margin:0 0 18px; display:none; }
+  .alerte.rouge { background:#FDECEC; border-color:#E5484D; }
+  .alerte a { color:var(--vertf); font-weight:800; }
+  .ok { background:#E8F7EF; border:2px solid var(--vert); border-radius:16px; padding:12px 14px; margin:16px 0 0; display:none; font-size:.95rem; }
+  h2 { font-size:1.2rem; margin:30px 0 12px; }
+  .apercu { display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory; }
+  .apercu .c { flex:none; width:200px; scroll-snap-align:start; background:#fff; border:2px solid var(--ligne); border-radius:18px; padding:14px; }
+  .apercu .e { font-size:2rem; } .apercu b { display:block; margin:6px 0 2px; } .apercu p { margin:0; color:var(--gris); font-size:.9rem; }
+  .etapes { counter-reset:n; list-style:none; padding:0; margin:0; }
+  .etapes li { counter-increment:n; background:#fff; border:2px solid var(--ligne); border-radius:16px; padding:12px 14px 12px 56px; margin-bottom:10px; position:relative; }
+  .etapes li::before { content:counter(n); position:absolute; left:14px; top:12px; width:28px; height:28px; border-radius:50%; background:var(--vert); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .etapes small { display:block; color:var(--gris); margin-top:4px; }
+  details { background:#fff; border:2px solid var(--ligne); border-radius:16px; padding:12px 14px; margin-bottom:10px; }
+  summary { font-weight:800; cursor:pointer; }
+  details p, details li { color:#444; }
+  .bouton2 { display:block; width:100%; text-align:center; background:#fff; color:var(--vertf); font-weight:800; font-size:1rem;
+             padding:12px; border-radius:14px; border:2px solid var(--vert); margin-top:12px; cursor:pointer; font-family:inherit; text-decoration:none; }
+  footer { margin-top:32px; font-size:.85rem; color:#8a8d9a; text-align:center; }
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="logo.png" alt="Logo WalterPierraut">
-  <h1>WalterPierraut</h1>
-  <p class="slogan">Parle anglais, simplement, avec Pierraut 🎓</p>
-
-  <div class="bandeau" id="bandeau">
-    ⚠️ Tu as ouvert cette page dans WhatsApp, Facebook ou une autre application. Le téléchargement risque d'être bloqué ici.<br>
-    👉 <a id="ouvrirChrome" href="#">Ouvrir dans Chrome</a>, puis appuie sur le bouton vert.<br>
-    <small>Sinon : appuie sur les 3 points ⋮ en haut à droite, puis sur « Ouvrir dans Chrome » ou « Ouvrir dans le navigateur ».</small>
+  <div class="alerte" id="dansAppli">
+    ⚠️ Tu as ouvert cette page dans WhatsApp, Facebook ou une autre application : le téléchargement peut y être bloqué.<br>
+    👉 <a id="ouvrirChrome" href="#">Ouvrir dans Chrome</a><br>
+    <small>Sinon : touche les 3 points ⋮ en haut à droite, puis « Ouvrir dans le navigateur ».</small>
+  </div>
+  <div class="alerte rouge" id="pasAndroid">
+    📱 WalterPierraut est une application <b>Android</b>. Ouvre cette page sur ton téléphone Android pour l'installer.
   </div>
 
-  <a class="bouton" id="telecharger" href="https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk">⬇️ Télécharger l'application</a>
-  <p class="petit">Android · gratuit · environ 100 Mo (puis Pierraut se télécharge dans l'app, environ 900 Mo en Wi-Fi)</p>
-  <p class="petit">Le téléchargement ne démarre pas ? <a href="https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest">Ouvre cette page</a> et appuie sur le fichier <b>.apk</b>.</p>
-
-  <button class="bouton2" id="partager" type="button">📤 Partager le lien à un ami</button>
-  <p class="petit" id="copie" hidden>Lien copié ! Colle-le dans WhatsApp.</p>
-
-  <div class="cartes">
-    <div class="carte"><span class="emoji">💬</span><div><b>Discute librement</b>En français ou en anglais, à l'écrit ou à l'oral, sur le sujet de ton choix.</div></div>
-    <div class="carte"><span class="emoji">📞</span><div><b>Appelle Pierraut</b>Comme un vrai appel : tu parles, il t'écoute et te répond.</div></div>
-    <div class="carte"><span class="emoji">🎓</span><div><b>Leçons, quiz et XP</b>Un parcours de leçons, des quiz, une série de jours et des niveaux.</div></div>
-    <div class="carte"><span class="emoji">📴</span><div><b>Marche sans Internet</b>Une fois installé, Pierraut fonctionne directement sur ton téléphone.</div></div>
+  <div class="fiche">
+    <img class="logo" src="logo.png" alt="Logo WalterPierraut">
+    <div>
+      <h1>WalterPierraut</h1>
+      <div class="auteur">Pierraut, ton prof d'anglais</div>
+      <div class="cat">Éducation · Fonctionne sans Internet</div>
+    </div>
   </div>
 
-  <h2>Comment l'installer</h2>
-  <ol>
-    <li>Appuie sur <b>Télécharger l'application</b>.</li>
-    <li>Quand le téléchargement est fini, appuie sur <b>Ouvrir</b> (ou ouvre le fichier dans <b>Téléchargements</b>).</li>
-    <li>Si le téléphone bloque l'installation, appuie sur <b>Paramètres</b> et active <b>Autoriser depuis cette source</b>, puis reviens en arrière.</li>
-    <li>Appuie sur <b>Installer</b>. Si Play Protect affiche un avertissement, choisis <b>Installer quand même</b>.</li>
-    <li>Ouvre WalterPierraut, laisse Pierraut s'installer, crée ton compte, et parle !</li>
+  <div class="stats">
+    <div><b>Gratuit</b><span>sans publicité</span></div>
+    <div><b id="taille">≈ 108 Mo</b><span>application</span></div>
+    <div><b id="version">Android</b><span id="versionTxt">8.0 ou plus</span></div>
+  </div>
+
+  <a class="installer" id="telecharger" href="https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk">Installer</a>
+  <p class="sous">Puis Pierraut s'installe une seule fois dans l'app (≈ 1 Go, Wi-Fi conseillé). Ensuite, tout marche hors ligne.</p>
+  <div class="ok" id="compat"></div>
+
+  <h2>Ce que tu vas pouvoir faire</h2>
+  <div class="apercu">
+    <div class="c"><div class="e">💬</div><b>Parler avec Pierraut</b><p>À l'écrit ou à voix haute, en français ou en anglais.</p></div>
+    <div class="c"><div class="e">📞</div><b>L'appeler</b><p>Comme un vrai appel : tu parles, il t'écoute et te répond.</p></div>
+    <div class="c"><div class="e">🎓</div><b>Leçons et certificats</b><p>Un parcours du niveau débutant jusqu'à avancé.</p></div>
+    <div class="c"><div class="e">🎮</div><b>18 jeux</b><p>Mots croisés, pendu, Qui veut gagner des XP ?…</p></div>
+    <div class="c"><div class="e">🎧</div><b>Écouter sans écran</b><p>Révise dans le bus, téléphone en poche.</p></div>
+    <div class="c"><div class="e">📴</div><b>Sans Internet</b><p>Une fois installé, Pierraut vit dans ton téléphone.</p></div>
+  </div>
+
+  <h2>Installer en 4 étapes</h2>
+  <ol class="etapes">
+    <li><b>Touche « Installer »</b> ci-dessus.<small>Le téléchargement de l'application démarre (environ 1 minute).</small></li>
+    <li><b>Ouvre le fichier</b> quand il est téléchargé.<small>Touche « Ouvrir » dans la notification, ou va dans « Fichiers » puis « Téléchargements ».</small></li>
+    <li><b>Autorise l'installation</b> si le téléphone le demande.<small>Touche « Paramètres », active « Autoriser cette source », puis reviens en arrière. C'est normal : Android le demande pour toute application qui ne vient pas du Play Store.</small></li>
+    <li><b>Touche « Installer »</b>, puis « Ouvrir ».<small>Si Google Play Protect affiche un message, touche « Plus de détails » puis « Installer quand même ».</small></li>
   </ol>
-  <p class="petit">Il faut un téléphone Android récent (64 bits) avec au moins 3 Go de mémoire.</p>
 
-  <h2>Tu as reçu le QR code en photo ?</h2>
-  <div class="aide">
-    <p style="margin-top:0">Pas besoin d'un deuxième téléphone. Le plus simple, c'est d'ouvrir ce lien :</p>
-    <a class="lien" href="https://pierrauttonongbe-byte.github.io/walterpierraut">pierrauttonongbe-byte.github.io/walterpierraut</a>
-    <details>
-      <summary>Lire le QR code depuis une photo sur le même téléphone</summary>
-      <ol style="border:none;padding-left:20px">
-        <li>Enregistre la photo du QR code (dans WhatsApp : ouvre l'image, puis ⋮ et <b>Enregistrer</b>).</li>
-        <li>Ouvre l'appli <b>Google Photos</b> (ou <b>Galerie</b>) et affiche la photo.</li>
-        <li>Appuie sur le bouton <b>Lens</b> 🔍 en bas de l'écran (sur Samsung : l'icône <b>Bixby Vision</b> ou <b>Scanner le QR code</b>).</li>
-        <li>Le lien apparaît : appuie dessus. Il s'ouvre dans Chrome, puis appuie sur le bouton vert.</li>
-      </ol>
-    </details>
-  </div>
+  <h2>Questions fréquentes</h2>
+  <details>
+    <summary>Pourquoi le téléphone dit « fichier dangereux » ou « source inconnue » ?</summary>
+    <p>Android affiche ce message pour <b>toutes</b> les applications installées en dehors du Play Store, même les plus sûres. WalterPierraut ne contient ni publicité ni logiciel espion, et il ne demande que le micro (pour parler avec Pierraut) et les notifications (pour le rappel du jour).</p>
+  </details>
+  <details>
+    <summary>Le message « Application non installée » apparaît</summary>
+    <ul>
+      <li>Si tu avais une ancienne version : désinstalle-la d'abord, puis installe la nouvelle.</li>
+      <li>Vérifie qu'il reste au moins 1,5 Go de place libre.</li>
+      <li>Ton téléphone doit être un Android 64 bits (presque tous les téléphones depuis 2019).</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Le téléchargement de Pierraut dans l'app s'arrête</summary>
+    <p>Pas de souci : il reprend tout seul quand la connexion revient, sans recommencer depuis le début. Garde l'app ouverte pendant l'installation, de préférence en Wi-Fi. Tu peux aussi appuyer sur « Pause » puis « Reprendre ».</p>
+  </details>
+  <details>
+    <summary>Comment mettre à jour l'application ?</summary>
+    <p>L'app te prévient quand une nouvelle version existe. Reviens simplement sur cette page et touche « Installer » : ta progression est gardée.</p>
+  </details>
+  <details>
+    <summary>J'ai reçu le QR code en photo, comment l'ouvrir ?</summary>
+    <ol>
+      <li>Enregistre la photo du QR code.</li>
+      <li>Ouvre-la dans <b>Google Photos</b> ou la <b>Galerie</b>.</li>
+      <li>Touche le bouton <b>Lens</b> 🔍 (ou « Scanner le QR code »), puis le lien qui apparaît.</li>
+    </ol>
+  </details>
 
-  <footer>Créé par l'informaticien TONONGBE G. Dègla Pierraut</footer>
+  <button class="bouton2" id="partager" type="button">📤 Partager WalterPierraut à un ami</button>
+  <p class="sous" id="copie" hidden>Lien copié ! Colle-le dans WhatsApp.</p>
+
+  <footer>Créé par l'informaticien TONONGBE G. Dègla Pierraut · IMSP</footer>
 </main>
 <script>
   var page = "https://pierrauttonongbe-byte.github.io/walterpierraut/";
   var ua = navigator.userAgent || "";
   var android = /Android/i.test(ua);
   var dansAppli = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Messenger|Line\/|Snapchat|TikTok/i.test(ua);
+  var bouton = document.getElementById("telecharger");
   function versChrome(url) {
     return "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
   }
   if (android && dansAppli) {
-    document.getElementById("bandeau").style.display = "block";
+    document.getElementById("dansAppli").style.display = "block";
     document.getElementById("ouvrirChrome").href = versChrome(page);
-    var b = document.getElementById("telecharger");
-    b.href = versChrome(b.href);
+    bouton.href = versChrome(bouton.href);
   }
+  if (!android) {
+    document.getElementById("pasAndroid").style.display = "block";
+  }
+  // Verification du telephone (quand le navigateur le permet).
+  if (android) {
+    var m = ua.match(/Android (\d+)/);
+    var v = m ? parseInt(m[1], 10) : 0;
+    var ram = navigator.deviceMemory || 0;
+    var msgs = [];
+    if (v && v < 8) msgs.push("⚠️ Ton téléphone a Android " + v + " : il faut Android 8 ou plus.");
+    else if (v) msgs.push("✅ Android " + v + " : compatible.");
+    if (ram && ram < 3) msgs.push("⚠️ Ton téléphone a peu de mémoire : Pierraut marchera, mais un peu lentement.");
+    if (msgs.length) { var c = document.getElementById("compat"); c.innerHTML = msgs.join("<br>"); c.style.display = "block"; }
+  }
+  // Version et taille a jour, lues sur GitHub.
+  fetch("https://api.github.com/repos/pierrauttonongbe-byte/walterpierraut/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j) return;
+      var apk = (j.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+      if (apk) {
+        document.getElementById("taille").textContent = "≈ " + Math.round(apk.size / 1048576) + " Mo";
+        if (!dansAppli) bouton.href = apk.browser_download_url;
+      }
+      if (j.tag_name) {
+        document.getElementById("version").textContent = "Version " + j.tag_name.replace(/^v/, "");
+        document.getElementById("versionTxt").textContent = "Android 8.0 ou plus";
+      }
+    }).catch(function () {});
   document.getElementById("partager").addEventListener("click", function () {
-    var texte = "Apprends l'anglais en parlant avec Pierraut 🎓 Télécharge WalterPierraut ici : " + page;
+    var texte = "Apprends l'anglais en parlant avec Pierraut 🎓 Même sans Internet ! Télécharge WalterPierraut : " + page;
     if (navigator.share) {
       navigator.share({ title: "WalterPierraut", text: texte }).catch(function () {});
     } else if (navigator.clipboard) {
