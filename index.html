@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WalterPierraut · Parle anglais avec Pierraut</title>
-<meta name="description" content="WalterPierraut : apprends l'anglais en parlant avec Pierraut, ton professeur virtuel, même sans Internet. Gratuit, pour Android.">
-<meta property="og:title" content="WalterPierraut · Parle anglais avec Pierraut">
+<title>WalterPierraut · Parle anglais avec Sam</title>
+<meta name="description" content="WalterPierraut : apprends l'anglais en parlant avec Sam, ton professeur virtuel, même sans Internet. Gratuit, pour Android.">
+<meta property="og:title" content="WalterPierraut · Parle anglais avec Sam">
 <meta property="og:description" content="Ton prof d'anglais qui marche sans Internet. Gratuit, pour Android.">
 <meta property="og:image" content="https://pierrauttonongbe-byte.github.io/walterpierraut/logo.png">
 <meta name="theme-color" content="#2BB673">
@@ -62,7 +62,7 @@
     <img class="logo" src="logo.png" alt="Logo WalterPierraut">
     <div>
       <h1>WalterPierraut</h1>
-      <div class="auteur">Pierraut, ton prof d'anglais</div>
+      <div class="auteur">Sam, ton prof d'anglais (tu peux lui donner le nom que tu veux)</div>
       <div class="cat">Éducation · Fonctionne sans Internet</div>
     </div>
   </div>
@@ -74,17 +74,17 @@
   </div>
 
   <a class="installer" id="telecharger" href="https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk">Installer</a>
-  <p class="sous">Puis Pierraut s'installe une seule fois dans l'app (≈ 1 Go, Wi-Fi conseillé). Ensuite, tout marche hors ligne.</p>
+  <p class="sous">Puis Sam s'installe une seule fois dans l'app (≈ 1 Go, Wi-Fi conseillé). Ensuite, tout marche hors ligne.</p>
   <div class="ok" id="compat"></div>
 
   <h2>Ce que tu vas pouvoir faire</h2>
   <div class="apercu">
-    <div class="c"><div class="e">💬</div><b>Parler avec Pierraut</b><p>À l'écrit ou à voix haute, en français ou en anglais.</p></div>
+    <div class="c"><div class="e">💬</div><b>Parler avec Sam</b><p>À l'écrit ou à voix haute, en français ou en anglais.</p></div>
     <div class="c"><div class="e">📞</div><b>L'appeler</b><p>Comme un vrai appel : tu parles, il t'écoute et te répond.</p></div>
     <div class="c"><div class="e">🎓</div><b>Leçons et certificats</b><p>Un parcours du niveau débutant jusqu'à avancé.</p></div>
     <div class="c"><div class="e">🎮</div><b>18 jeux</b><p>Mots croisés, pendu, Qui veut gagner des XP ?…</p></div>
     <div class="c"><div class="e">🎧</div><b>Écouter sans écran</b><p>Révise dans le bus, téléphone en poche.</p></div>
-    <div class="c"><div class="e">📴</div><b>Sans Internet</b><p>Une fois installé, Pierraut vit dans ton téléphone.</p></div>
+    <div class="c"><div class="e">📴</div><b>Sans Internet</b><p>Une fois installé, Sam vit dans ton téléphone.</p></div>
   </div>
 
   <h2>Installer en 4 étapes</h2>
@@ -98,7 +98,7 @@
   <h2>Questions fréquentes</h2>
   <details>
     <summary>Pourquoi le téléphone dit « fichier dangereux » ou « source inconnue » ?</summary>
-    <p>Android affiche ce message pour <b>toutes</b> les applications installées en dehors du Play Store, même les plus sûres. WalterPierraut ne contient ni publicité ni logiciel espion, et il ne demande que le micro (pour parler avec Pierraut) et les notifications (pour le rappel du jour).</p>
+    <p>Android affiche ce message pour <b>toutes</b> les applications installées en dehors du Play Store, même les plus sûres. WalterPierraut ne contient ni publicité ni logiciel espion, et il ne demande que le micro (pour parler avec Sam) et les notifications (pour le rappel du jour).</p>
   </details>
   <details>
     <summary>« Application non installée » ou « package appears to be invalid »</summary>
@@ -110,7 +110,7 @@
     </ul>
   </details>
   <details>
-    <summary>Le téléchargement de Pierraut dans l'app s'arrête</summary>
+    <summary>Le téléchargement de Sam dans l'app s'arrête</summary>
     <p>Pas de souci : il continue en arrière-plan, même si tu quittes l'app ou éteins l'écran, et il reprend tout seul quand la connexion revient, sans recommencer depuis le début. Une notification te prévient quand c'est prêt.</p>
   </details>
   <details>
@@ -156,7 +156,7 @@
     var msgs = [];
     if (v && v < 8) msgs.push("⚠️ Ton téléphone a Android " + v + " : il faut Android 8 ou plus.");
     else if (v) msgs.push("✅ Android " + v + " : compatible.");
-    if (ram && ram < 3) msgs.push("⚠️ Ton téléphone a peu de mémoire : Pierraut marchera, mais un peu lentement.");
+    if (ram && ram < 3) msgs.push("⚠️ Ton téléphone a peu de mémoire : Sam marchera, mais un peu lentement.");
     if (msgs.length) { var c = document.getElementById("compat"); c.innerHTML = msgs.join("<br>"); c.style.display = "block"; }
   }
   // Version et taille a jour, lues sur GitHub.
@@ -175,7 +175,7 @@
       }
     }).catch(function () {});
   document.getElementById("partager").addEventListener("click", function () {
-    var texte = "Apprends l'anglais en parlant avec Pierraut 🎓 Même sans Internet ! Télécharge WalterPierraut : " + page;
+    var texte = "Apprends l'anglais en parlant avec Sam 🎓 Même sans Internet ! Télécharge WalterPierraut : " + page;
     if (navigator.share) {
       navigator.share({ title: "WalterPierraut", text: texte }).catch(function () {});
     } else if (navigator.clipboard) {
