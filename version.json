@@ -1,11 +1,11 @@
 {
-  "version": "1.16.2",
+  "version": "1.17.0",
   "apk": "https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk",
-  "taille": 104184880,
+  "taille": 104250412,
   "nouveautes": [
-    "Correction : plus de message d'erreur bizarre dans la discussion",
-    "La voix de Pierraut revient partout",
-    "Téléchargements : reprise là où ça s'est arrêté après une coupure",
-    "Jeux : chaque partie est différente"
+    "Donne le nom que tu veux à ton prof d'anglais (menu ⋮ › Nom de mon prof)",
+    "Jeux : plus de 300 mots illustrés, chaque partie est différente",
+    "Voix de Pierraut réparée et plus claire",
+    "Téléchargements : reprise là où ça s'est arrêté"
   ]
 }
