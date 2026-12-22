@@ -1,14 +1,9 @@
 {
-  "version": "1.17.0",
+  "version": "1.17.1",
   "apk": "https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk",
   "taille": 104315948,
   "nouveautes": [
-    "Sam comprend mieux tes questions et tes soucis, répond plus juste et plus vite",
-    "Voix française plus claire (les sons « an », « on », « in » bien prononcés), téléchargée en arrière-plan",
-    "Mises à jour en arrière-plan : un appui et tu continues à utiliser l’app",
-    "Ton prof s'appelle Sam, et tu peux lui donner le nom que tu veux (menu ⋮ › Nom de mon prof)",
-    "Jeux : plus de 300 mots, chaque partie et chaque bravo sont différents",
-    "Voix réparée et plus claire",
-    "Téléchargements : reprise là où ça s'est arrêté"
+    "Test de niveau : niveau estimé et certificat d’entraînement",
+    "Mises à jour en arrière-plan, en un appui"
   ]
 }
