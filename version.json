@@ -1,8 +1,10 @@
 {
   "version": "1.17.1",
   "apk": "https://github.com/pierrauttonongbe-byte/walterpierraut/releases/latest/download/WalterPierraut.apk",
-  "taille": 104315948,
+  "taille": 104315976,
   "nouveautes": [
+    "Plus stable : l’app ne se ferme plus toute seule, même après une photo ou un document",
+    "Plus fluide sur les petits téléphones",
     "Test de niveau : niveau estimé et certificat de progression",
     "Mises à jour en arrière-plan, en un appui"
   ]
